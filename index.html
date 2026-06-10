@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>StarPlay – Privacy Policy</title>
+<meta name="description" content="StarPlay Privacy Policy — how our 4K IPTV player collects, uses, and protects your information.">
+<link rel="icon" href="starplay-logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#120406;          /* near-black warm */
+    --bg-2:#1B0709;
+    --panel:#230A0D;
+    --panel-2:#2E0E11;
+    --line:rgba(255,255,255,.08);
+    --line-2:rgba(255,255,255,.15);
+    --red:#E10E1F;          /* brand red */
+    --red-deep:#B8001A;
+    --red-glow:rgba(225,14,31,.30);
+    --gold:#FFC629;         /* star gold */
+    --gold-soft:rgba(255,198,41,.14);
+    --gold-hi:#FFE08A;
+    --ember:#FD5004;        /* play orange */
+    --ember-2:#FF7A18;
+    --text:#FFF2EE;
+    --muted:#D2B0AC;
+    --muted-2:#9A7A78;
+    --display:'Sora',system-ui,sans-serif;
+    --body:'Inter',system-ui,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;scroll-padding-top:90px}
+  body{font-family:var(--body);background:var(--ink);color:var(--text);line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+
+  #sparks{position:fixed;inset:0;z-index:0;display:block}
+  .glow{position:fixed;z-index:0;pointer-events:none;border-radius:50%;filter:blur(100px)}
+  .glow.a{top:-16vw;right:-10vw;width:55vw;height:55vw;max-width:680px;max-height:680px;background:radial-gradient(circle,var(--red-glow),transparent 65%)}
+  .glow.b{top:48vw;left:-18vw;width:50vw;height:50vw;max-width:620px;max-height:620px;background:radial-gradient(circle,rgba(253,80,4,.16),transparent 65%)}
+  .glow.c{top:120vw;right:-14vw;width:48vw;height:48vw;max-width:560px;max-height:560px;background:radial-gradient(circle,var(--gold-soft),transparent 65%)}
+
+  .wrap{position:relative;z-index:2;max-width:930px;margin:0 auto;padding:0 22px}
+
+  /* header */
+  header{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);background:linear-gradient(180deg,rgba(18,4,6,.92),rgba(18,4,6,.55));border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:13px 0}
+  .brand{display:flex;align-items:center;gap:11px;font-family:var(--display);font-weight:800;font-size:20px;letter-spacing:.02em}
+  .mark{width:40px;height:40px;flex:none;display:grid;place-items:center;border-radius:11px;background:radial-gradient(circle at 38% 32%,#FF2C1A,var(--red) 55%,var(--red-deep));border:1px solid rgba(255,255,255,.18);box-shadow:0 0 20px var(--red-glow)}
+  .mark svg{width:26px;height:26px}
+  .brand .s{color:#F4F1F5}
+  .brand .p{background:linear-gradient(95deg,var(--gold),var(--ember-2));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+  .tag-pill{font-family:var(--display);font-size:11.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);padding:7px 13px;border:1px solid var(--gold-soft);border-radius:999px;background:var(--gold-soft);white-space:nowrap}
+
+  /* hero */
+  .hero{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center;padding:64px 0 34px}
+  .hero-copy .eyebrow{display:inline-flex;align-items:center;gap:8px;font-family:var(--display);font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:20px}
+  .eyebrow .dot{width:7px;height:7px;border-radius:50%;background:var(--gold);box-shadow:0 0 10px var(--gold)}
+  .hero h1{font-family:var(--display);font-weight:800;line-height:1.03;letter-spacing:-.02em;font-size:clamp(38px,6.4vw,64px);margin-bottom:20px}
+  .hero h1 .em{background:linear-gradient(105deg,var(--gold) 10%,var(--ember-2) 70%,var(--red));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+  .hero p.lede{font-size:clamp(15px,2.2vw,18px);color:var(--muted);max-width:520px;margin-bottom:26px}
+  .hero p.lede strong{color:var(--text)}
+  .dates{display:flex;flex-wrap:wrap;gap:10px 24px;font-size:13px;color:var(--muted-2);margin-bottom:24px}
+  .dates b{color:var(--muted);font-weight:600}
+  .play-badge{display:inline-flex;align-items:center;gap:10px;padding:11px 17px;border-radius:13px;border:1px solid var(--line-2);background:var(--bg-2);font-size:13px;color:var(--muted)}
+  .play-badge svg{width:17px;height:17px;flex:none}
+  .play-badge b{color:var(--text);font-weight:600;font-family:var(--display)}
+
+  /* hero logo with orbit */
+  .hero-art{position:relative;display:grid;place-items:center;min-height:280px}
+  .orbit{position:absolute;border-radius:50%;border:1.5px solid transparent}
+  .orbit.o1{width:300px;height:300px;border-top-color:rgba(255,198,41,.5);border-right-color:rgba(253,80,4,.35);animation:spin 14s linear infinite}
+  .orbit.o2{width:360px;height:360px;border-bottom-color:rgba(225,14,31,.45);border-left-color:rgba(255,122,24,.3);animation:spin 22s linear infinite reverse}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .logo-card{position:relative;width:230px;height:230px;border-radius:26px;overflow:hidden;border:1px solid rgba(255,255,255,.16);box-shadow:0 24px 60px -22px var(--red-glow),0 0 0 6px rgba(225,14,31,.08);z-index:2}
+  .logo-card img{width:100%;height:100%;object-fit:cover;display:block}
+
+  /* feature cards */
+  .feats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:30px 0 8px}
+  .feat{background:linear-gradient(180deg,var(--panel),var(--bg-2));border:1px solid var(--line);border-radius:18px;padding:24px 22px;transition:transform .25s,border-color .25s,box-shadow .25s}
+  .feat:hover{transform:translateY(-4px);border-color:var(--gold-soft);box-shadow:0 18px 40px -20px rgba(253,80,4,.4)}
+  .feat .ic{font-size:23px;display:block;margin-bottom:12px}
+  .feat h3{font-family:var(--display);font-size:16px;font-weight:600;margin-bottom:6px}
+  .feat p{font-size:13.5px;color:var(--muted)}
+
+  /* toc */
+  .toc{background:rgba(35,10,13,.55);border:1px solid var(--line);border-radius:20px;padding:26px;margin:42px 0}
+  .toc .toc-h{display:flex;align-items:center;gap:10px;font-family:var(--display);font-weight:600;font-size:15px;margin-bottom:16px;color:var(--muted)}
+  .toc-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:4px}
+  .toc a{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:10px;color:var(--text);text-decoration:none;font-size:14.5px;transition:background .18s,color .18s}
+  .toc a .n{font-family:var(--display);font-size:12px;font-weight:700;color:var(--gold);width:22px;flex:none}
+  .toc a:hover{background:var(--gold-soft);color:var(--gold)}
+
+  /* sections */
+  main{padding:14px 0}
+  .sec{padding:42px 0;border-top:1px solid var(--line);opacity:0;transform:translateY(22px);transition:opacity .6s,transform .6s}
+  .sec.in{opacity:1;transform:none}
+  .sec-head{display:flex;align-items:center;gap:15px;margin-bottom:20px}
+  .sec-num{font-family:var(--display);font-weight:700;font-size:13px;color:#fff;background:linear-gradient(150deg,var(--red),var(--red-deep));width:42px;height:42px;border-radius:12px;display:grid;place-items:center;flex:none;box-shadow:0 8px 22px -10px var(--red-glow)}
+  .sec-ic{font-size:21px}
+  .sec h2{font-family:var(--display);font-weight:600;font-size:clamp(21px,3.2vw,27px);letter-spacing:-.01em}
+  .sec p{color:var(--muted);margin-bottom:14px;font-size:15px}
+  .sec p strong,.sec li strong{color:var(--text);font-weight:600}
+  .sec ul{list-style:none;display:grid;gap:11px;margin:8px 0 16px}
+  .sec li{position:relative;padding:13px 16px 13px 40px;font-size:14.5px;color:var(--muted);background:var(--bg-2);border:1px solid var(--line);border-radius:12px}
+  .sec li::before{content:"";position:absolute;left:15px;top:18px;width:9px;height:9px;background:var(--gold);box-shadow:0 0 8px var(--gold-soft);clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%)}
+  .callout{border-left:3px solid var(--gold);background:var(--gold-soft);padding:14px 18px;border-radius:0 12px 12px 0;font-size:14.5px;color:var(--text);margin:6px 0 4px}
+  .callout.red{border-left-color:var(--red);background:rgba(225,14,31,.12)}
+  .sec a{color:var(--gold);text-decoration:none;border-bottom:1px solid var(--gold-soft)}
+  .sec a:hover{border-bottom-color:var(--gold)}
+
+  /* contact */
+  .contact{text-align:center;margin:50px 0;padding:48px 26px;border-radius:24px;background:linear-gradient(160deg,var(--panel),var(--bg-2));border:1px solid var(--line-2);position:relative;overflow:hidden}
+  .contact::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% -10%,var(--red-glow),transparent 60%);pointer-events:none}
+  .contact .ic{font-size:30px;display:block;margin-bottom:14px;position:relative}
+  .contact h2{font-family:var(--display);font-size:clamp(24px,4vw,32px);font-weight:700;margin-bottom:12px;position:relative}
+  .contact p{color:var(--muted);max-width:460px;margin:0 auto 24px;position:relative}
+  .contact p b{color:var(--gold)}
+  .links{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;position:relative}
+  .links a{display:inline-flex;align-items:center;gap:8px;padding:12px 19px;border-radius:12px;text-decoration:none;font-size:14px;font-weight:600;transition:transform .2s,box-shadow .2s}
+  .links a.primary{background:linear-gradient(95deg,var(--ember),var(--gold));color:#2A0B00;font-family:var(--display)}
+  .links a.ghost{background:transparent;border:1px solid var(--line-2);color:var(--text)}
+  .links a.primary:hover{transform:translateY(-2px);box-shadow:0 14px 30px -12px rgba(253,80,4,.65)}
+  .links a.ghost:hover{border-color:var(--gold);color:var(--gold)}
+
+  /* footer */
+  footer{border-top:1px solid var(--line);padding:38px 0 56px;text-align:center;position:relative;z-index:2}
+  .f-brand{display:inline-flex;align-items:center;gap:10px;font-family:var(--display);font-weight:800;font-size:18px;margin-bottom:6px;letter-spacing:.02em}
+  .f-tag{color:var(--muted-2);font-size:13px;margin-bottom:18px}
+  .badges{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:20px}
+  .badges span{font-size:11.5px;color:var(--muted);padding:6px 12px;border:1px solid var(--line);border-radius:999px;background:var(--bg-2)}
+  .copy{color:var(--muted-2);font-size:12.5px}
+
+  @media(max-width:760px){
+    .hero{grid-template-columns:1fr;text-align:center;padding:46px 0 24px}
+    .hero-copy .eyebrow,.hero .dates{justify-content:center}
+    .hero p.lede{margin-left:auto;margin-right:auto}
+    .hero-art{order:-1;min-height:230px}
+    .logo-card{width:190px;height:190px}
+    .orbit.o1{width:250px;height:250px}.orbit.o2{width:300px;height:300px}
+  }
+  @media(max-width:620px){.feats{grid-template-columns:1fr}.toc-grid{grid-template-columns:1fr}.tag-pill{display:none}}
+  a:focus-visible,.toc a:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:8px}
+  @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.sec{opacity:1;transform:none;transition:none}.orbit{animation:none}}
+</style>
+</head>
+<body>
+<canvas id="sparks" aria-hidden="true"></canvas>
+<div class="glow a"></div><div class="glow b"></div><div class="glow c"></div>
+
+<header>
+  <div class="wrap nav">
+    <div class="brand">
+      <span class="mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none">
+          <path d="M12 2l2.7 6.1L21 8.7l-4.9 4.4 1.5 6.4L12 16.6 6.4 19.5l1.5-6.4L3 8.7l6.3-.6L12 2z" fill="#FFC629"/>
+          <path d="M10.3 9.4v5.2l4.5-2.6-4.5-2.6z" fill="#FD5004"/>
+        </svg>
+      </span>
+      <span><span class="s">STAR</span> <span class="p">PLAY</span></span>
+    </div>
+    <span class="tag-pill">Privacy Policy</span>
+  </div>
+</header>
+
+<div class="wrap">
+  <section class="hero">
+    <div class="hero-copy">
+      <div class="eyebrow"><span class="dot"></span> Privacy Policy</div>
+      <h1>Your privacy,<br><span class="em">our priority.</span></h1>
+      <p class="lede">This policy explains how <strong>StarPlay</strong> collects, uses, and protects your information. We believe in full transparency — no jargon, no surprises.</p>
+      <div class="dates">
+        <span><b>Effective:</b> January 1, 2025</span>
+        <span><b>Last Updated:</b> February 18, 2025</span>
+      </div>
+      <div class="play-badge">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M4 3.5v17l13-8.5L4 3.5z" fill="#FD5004"/></svg>
+        <span>Available on <b>Google Play Store</b></span>
+      </div>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <span class="orbit o1"></span>
+      <span class="orbit o2"></span>
+      <div class="logo-card"><img src="starplay-logo.png" alt="StarPlay logo"></div>
+    </div>
+  </section>
+
+  <section class="feats" aria-label="Privacy highlights">
+    <div class="feat"><span class="ic">🚫</span><h3>No Data Selling</h3><p>We never sell your personal information to anyone, for any reason.</p></div>
+    <div class="feat"><span class="ic">📡</span><h3>Minimal Collection</h3><p>Only data essential for the app to function is ever collected.</p></div>
+    <div class="feat"><span class="ic">🔒</span><h3>Your Control</h3><p>Delete your data or opt out of analytics at any time.</p></div>
+  </section>
+
+  <nav class="toc" aria-label="Table of contents">
+    <div class="toc-h">📑 Table of Contents</div>
+    <div class="toc-grid">
+      <a href="#s1"><span class="n">01</span> About StarPlay</a>
+      <a href="#s2"><span class="n">02</span> Data We Collect</a>
+      <a href="#s3"><span class="n">03</span> How We Use Data</a>
+      <a href="#s4"><span class="n">04</span> Content &amp; Playlists</a>
+      <a href="#s5"><span class="n">05</span> Storage &amp; Retention</a>
+      <a href="#s6"><span class="n">06</span> Data Sharing</a>
+      <a href="#s7"><span class="n">07</span> Third-Party Services</a>
+      <a href="#s8"><span class="n">08</span> Data Security</a>
+      <a href="#s9"><span class="n">09</span> Your Rights</a>
+      <a href="#s10"><span class="n">10</span> Children's Privacy</a>
+      <a href="#s11"><span class="n">11</span> Policy Changes</a>
+      <a href="#s12"><span class="n">12</span> Contact Us</a>
+    </div>
+  </nav>
+
+  <main>
+    <section class="sec" id="s1">
+      <div class="sec-head"><span class="sec-num">01</span><span class="sec-ic">📺</span><h2>About StarPlay</h2></div>
+      <p><strong>StarPlay</strong> ("we," "our," or "us") is a high-definition IPTV media player application available on the Google Play Store. The app lets users load M3U playlists and Xtream Codes API connections to stream live TV channels, movies, and TV series in stunning 4K and HD quality.</p>
+      <p>By installing or using StarPlay, you agree to the practices described in this Privacy Policy. If you do not agree, please uninstall the app and discontinue use.</p>
+      <div class="callout"><strong>Important:</strong> StarPlay is a media player only. We do not host, upload, provide, or distribute any streaming content. All content is sourced entirely from M3U playlists or IPTV services you configure yourself.</div>
+    </section>
+
+    <section class="sec" id="s2">
+      <div class="sec-head"><span class="sec-num">02</span><span class="sec-ic">📦</span><h2>Data We Collect</h2></div>
+      <p>We collect the absolute minimum data needed to run and improve StarPlay. Here is exactly what we collect:</p>
+      <ul>
+        <li><strong>Playlist &amp; API Credentials (Local Only):</strong> M3U URLs, Xtream Codes host addresses, usernames, and passwords you enter are stored exclusively on your device. We have zero access to this data.</li>
+        <li><strong>Device Information:</strong> Device model, Android OS version, screen resolution, app version, and language — used only for compatibility checks and bug fixing.</li>
+        <li><strong>Usage &amp; Analytics Data:</strong> Screens visited, features used, and session duration — collected anonymously to understand how the app is used and improve it.</li>
+        <li><strong>Crash &amp; Error Reports:</strong> Automatically generated logs when the app crashes, including device state and error stack traces — used strictly to fix bugs. No personal data is included.</li>
+        <li><strong>Watch History (Local Only):</strong> Recently watched channels, movies, and series, along with playback positions, are saved locally to resume viewing. This never leaves your device.</li>
+        <li><strong>Network Information:</strong> Connection type (Wi-Fi or mobile data) to optimize streaming quality. Not stored beyond the active session.</li>
+      </ul>
+      <div class="callout red"><strong>We do NOT collect:</strong> your name, email address, phone number, payment information, contacts, or any personally identifiable information — unless you voluntarily provide it when contacting our support team.</div>
+    </section>
+
+    <section class="sec" id="s3">
+      <div class="sec-head"><span class="sec-num">03</span><span class="sec-ic">🔧</span><h2>How We Use Your Data</h2></div>
+      <p>Data collected is used solely for the following purposes:</p>
+      <ul>
+        <li><strong>App Functionality:</strong> To connect to your IPTV playlists, load channel lists, EPG (Electronic Program Guide) data, and enable smooth media playback.</li>
+        <li><strong>Performance &amp; Stability:</strong> To detect crashes, fix bugs, reduce buffering, and improve overall streaming performance on your device.</li>
+        <li><strong>User Experience:</strong> To remember your preferred channels, video quality settings, subtitle preferences, and UI configurations between sessions.</li>
+        <li><strong>Product Improvement:</strong> To understand which features are most popular and guide future updates — using only anonymous, aggregated analytics data.</li>
+        <li><strong>Customer Support:</strong> If you contact us, we use information you voluntarily share (such as device info or error descriptions) to resolve your issue.</li>
+      </ul>
+      <p>We never use your data for advertising profiles, behavioral tracking, or any commercial purpose beyond operating and improving StarPlay.</p>
+    </section>
+
+    <section class="sec" id="s4">
+      <div class="sec-head"><span class="sec-num">04</span><span class="sec-ic">📡</span><h2>Content &amp; Playlists</h2></div>
+      <p>StarPlay functions as a player for M3U playlists and Xtream Codes API connections. Here is how your playlist data is handled:</p>
+      <ul>
+        <li><strong>Local Storage Only:</strong> All M3U URLs, Xtream API credentials, and loaded channel/VOD/series lists are stored exclusively on your device's local storage. We have no access to this information.</li>
+        <li><strong>No Playlist Syncing:</strong> We do not transmit, back up, upload, or sync your playlist data to any cloud server or our own servers at any time.</li>
+        <li><strong>Content Responsibility:</strong> StarPlay does not own, host, or control any content streamed through the app. You are solely responsible for ensuring the content you access is legally licensed in your region.</li>
+        <li><strong>Third-Party IPTV Providers:</strong> When you connect to an IPTV provider via M3U URL or Xtream Codes API, your connection goes directly to that provider's servers. Their own privacy policy and terms govern that interaction — not ours.</li>
+      </ul>
+      <div class="callout"><strong>Legal Notice:</strong> Streaming copyrighted content without proper authorization may violate copyright laws in your country. StarPlay encourages users to use only legitimate, authorized IPTV services.</div>
+    </section>
+
+    <section class="sec" id="s5">
+      <div class="sec-head"><span class="sec-num">05</span><span class="sec-ic">🗄️</span><h2>Data Storage &amp; Retention</h2></div>
+      <ul>
+        <li><strong>Local Device Storage:</strong> All user-generated data (playlists, credentials, watch history, preferences) is stored on your device only and never uploaded to our servers.</li>
+        <li><strong>Analytics &amp; Crash Data:</strong> Anonymous diagnostic data is retained by our third-party analytics providers for up to 14 months before automatic deletion.</li>
+        <li><strong>Support Communications:</strong> If you email us for help, messages are retained only as long as necessary to resolve your issue and no longer than 12 months.</li>
+        <li><strong>No User Database:</strong> StarPlay does not operate a server-side user database. We do not store user accounts, profiles, or personal records.</li>
+        <li><strong>Deletion on Uninstall:</strong> Uninstalling StarPlay permanently removes all locally stored app data from your device.</li>
+      </ul>
+    </section>
+
+    <section class="sec" id="s6">
+      <div class="sec-head"><span class="sec-num">06</span><span class="sec-ic">🤝</span><h2>Data Sharing</h2></div>
+      <p>We do not sell, rent, or trade your data. Information is only shared in these strictly limited cases:</p>
+      <ul>
+        <li><strong>Analytics Providers:</strong> Anonymized, aggregated usage statistics with services like Google Firebase Analytics to understand app performance. No personally identifiable information is included.</li>
+        <li><strong>Crash Reporting Services:</strong> Automated error logs (no personal data) with services like Firebase Crashlytics to help identify and fix technical issues.</li>
+        <li><strong>Legal Compliance:</strong> If required by law, court order, or government authority, or to protect the rights and safety of StarPlay users.</li>
+        <li><strong>Business Transfer:</strong> In the event of a merger or acquisition, with at least 30 days' prior notice given to users.</li>
+      </ul>
+    </section>
+
+    <section class="sec" id="s7">
+      <div class="sec-head"><span class="sec-num">07</span><span class="sec-ic">🔗</span><h2>Third-Party Services</h2></div>
+      <p>StarPlay integrates the following third-party services, each subject to its own privacy policy:</p>
+      <ul>
+        <li><strong>Google Firebase Analytics:</strong> Anonymous app usage tracking. <a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener">Firebase Privacy Policy ↗</a></li>
+        <li><strong>Firebase Crashlytics:</strong> Automated crash and error reporting. <a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener">Crashlytics Privacy Policy ↗</a></li>
+        <li><strong>Google Play Services:</strong> Core Android services including app licensing and updates. <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google Privacy Policy ↗</a></li>
+        <li><strong>Google AdMob (if applicable):</strong> If ads are shown, AdMob may collect advertising identifiers. Opt out via Android Settings → Google → Ads → Opt out of Ads Personalization. <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google Privacy Policy ↗</a></li>
+        <li><strong>ExoPlayer / AndroidX Media3:</strong> Google's open-source media playback library used for video streaming. Collects no user data.</li>
+        <li><strong>Your IPTV Provider:</strong> Connections made to your configured IPTV service are governed by that provider's own privacy policy, not ours.</li>
+      </ul>
+    </section>
+
+    <section class="sec" id="s8">
+      <div class="sec-head"><span class="sec-num">08</span><span class="sec-ic">🔒</span><h2>Data Security</h2></div>
+      <p>We take reasonable and industry-standard steps to protect your data:</p>
+      <ul>
+        <li><strong>Encryption in Transit:</strong> All data sent between StarPlay and external services uses HTTPS/TLS encryption.</li>
+        <li><strong>Local Encryption:</strong> Sensitive locally stored data (such as Xtream Codes credentials) is protected using Android's encrypted SharedPreferences or Keystore.</li>
+        <li><strong>No Central User Database:</strong> Since we don't maintain a personal user database, there is no central server holding your information that could be breached.</li>
+        <li><strong>Data Minimization:</strong> We follow a strict "collect only what's necessary" principle to reduce privacy risk by design.</li>
+        <li><strong>Regular Updates:</strong> We release updates to patch security vulnerabilities. We strongly recommend keeping StarPlay up to date.</li>
+      </ul>
+      <p>No digital system can guarantee 100% security. We encourage you to protect your device with a screen lock and to be cautious when granting app permissions.</p>
+    </section>
+
+    <section class="sec" id="s9">
+      <div class="sec-head"><span class="sec-num">09</span><span class="sec-ic">👤</span><h2>Your Rights &amp; Choices</h2></div>
+      <p>You have full control over your data. You may exercise the following at any time:</p>
+      <ul>
+        <li><strong>Clear App Data:</strong> Go to Android Settings → Apps → StarPlay → Storage → Clear Data to erase all locally stored data.</li>
+        <li><strong>Revoke Permissions:</strong> Manage storage or network permissions via Android Settings → Apps → StarPlay → Permissions.</li>
+        <li><strong>Opt Out of Analytics:</strong> Disable anonymous analytics from the app's Settings → Privacy menu.</li>
+        <li><strong>Opt Out of Ad Personalization:</strong> On your Android device, go to Settings → Google → Ads → Opt out of Ads Personalization.</li>
+        <li><strong>Uninstall:</strong> Removing StarPlay permanently deletes all local data from your device immediately.</li>
+        <li><strong>Data Deletion Request:</strong> For any data you voluntarily shared with us (e.g., via support email), contact us and we will process your request within 30 days.</li>
+      </ul>
+      <p>Users in the EU/EEA, UK, or California may have additional rights such as data access, portability, and the right to object to processing. Contact us to exercise these rights.</p>
+    </section>
+
+    <section class="sec" id="s10">
+      <div class="sec-head"><span class="sec-num">10</span><span class="sec-ic">👶</span><h2>Children's Privacy</h2></div>
+      <p>StarPlay is intended for users who are at least <strong>13 years old</strong> (or 16 in the European Economic Area). We do not knowingly collect personal information from children under these ages.</p>
+      <p>As an IPTV player, StarPlay may provide access to content not suitable for minors, depending on the IPTV service configured by the user. Parents and guardians are strongly encouraged to supervise their children's use of the app and to use Android's built-in parental controls to restrict inappropriate content.</p>
+      <p>If you believe your child has used StarPlay and provided personal information, please contact us immediately at <a href="mailto:privacy@starplay.app">privacy@starplay.app</a> and we will promptly delete any such information.</p>
+    </section>
+
+    <section class="sec" id="s11">
+      <div class="sec-head"><span class="sec-num">11</span><span class="sec-ic">📝</span><h2>Changes to This Policy</h2></div>
+      <p>We may update this Privacy Policy from time to time as StarPlay evolves or legal requirements change. When we make significant updates, we will:</p>
+      <ul>
+        <li>Update the "Last Updated" date at the top of this page.</li>
+        <li>Display an in-app notification on the next launch after an update is published.</li>
+        <li>Update the privacy policy URL in the Google Play Store listing.</li>
+      </ul>
+      <p>Continued use of StarPlay after changes take effect constitutes acceptance of the updated policy. For major changes that significantly affect your rights, we will seek fresh consent where required by law.</p>
+    </section>
+
+    <section class="sec" id="s12">
+      <div class="contact">
+        <span class="ic">✉️</span>
+        <h2>Contact Us</h2>
+        <p>Have questions, concerns, or a data deletion request? We respond within <b>2 business days.</b></p>
+        <div class="links">
+          <a class="primary" href="mailto:privacy@starplay.app">📧 privacy@starplay.app</a>
+          <a class="ghost" href="https://www.starplay.app" target="_blank" rel="noopener">🌐 www.starplay.app</a>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div class="f-brand"><span class="s" style="color:#F4F1F5">STAR</span> <span class="p" style="background:linear-gradient(95deg,var(--gold),var(--ember-2));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent">PLAY</span></div>
+    <div class="f-tag">Stream the Stars · 4K IPTV Player</div>
+    <div class="badges"><span>GDPR Aware</span><span>CCPA Aware</span><span>COPPA Compliant</span><span>Google Play Policy Compliant</span></div>
+    <div class="copy">© 2025 StarPlay. All rights reserved.</div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var c=document.getElementById('sparks'),ctx=c.getContext('2d');
+  var sp=[],W,H,dpr=Math.min(window.devicePixelRatio||1,2);
+  var cols=['rgba(255,198,41,','rgba(253,80,4,','rgba(255,122,24,','rgba(255,235,210,'];
+  function resize(){
+    W=c.width=innerWidth*dpr;H=c.height=innerHeight*dpr;
+    c.style.width=innerWidth+'px';c.style.height=innerHeight+'px';
+    var n=Math.round((innerWidth*innerHeight)/9000);sp=[];
+    for(var i=0;i<n;i++)sp.push({x:Math.random()*W,y:Math.random()*H,r:(Math.random()*1.2+0.3)*dpr,base:Math.random()*0.45+0.15,s:Math.random()*0.02+0.004,ph:Math.random()*6.28,col:cols[Math.floor(Math.random()*cols.length)]});
+  }
+  var t=0;
+  function frame(){
+    ctx.clearRect(0,0,W,H);
+    for(var i=0;i<sp.length;i++){var p=sp[i];var a=reduce?p.base:p.base+Math.sin(t*p.s+p.ph)*0.32;a=Math.max(0.04,Math.min(1,a));ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,6.28);ctx.fillStyle=p.col+a+')';ctx.fill();}
+    t++;requestAnimationFrame(frame);
+  }
+  resize();addEventListener('resize',resize);frame();
+  if('IntersectionObserver'in window&&!reduce){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:0.12});
+    document.querySelectorAll('.sec').forEach(function(el){io.observe(el);});
+  }else{document.querySelectorAll('.sec').forEach(function(el){el.classList.add('in');});}
+})();
+</script>
+</body>
+</html>
